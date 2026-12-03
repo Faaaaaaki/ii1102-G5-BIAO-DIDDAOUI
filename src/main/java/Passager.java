@@ -22,6 +22,7 @@ public class Passager extends Personne {
         Reservation r = new Reservation(numero, date, this, vol);
         reservations.add(r);
         r.confirmerReservation();
+        vol.ajouterPassager(this);
     }
 
     public void annulerReservation(int numero) {

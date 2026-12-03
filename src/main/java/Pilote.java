@@ -2,6 +2,7 @@ public class Pilote extends Employe {
 
     private String licence;
     private int heuresDeVol;
+    private Vol vol;
 
     public Pilote(int id, String n, String a, String c,
                   int numero, String date, String l, int h) {
@@ -29,5 +30,13 @@ public class Pilote extends Employe {
 
     public String obtenirRole() {
         return "Pilote";
+    }
+
+    public void affecterVol(Vol v) {
+        vol = v;
+    }
+
+    public Vol obtenirVol() {
+        return vol;
     }
 }

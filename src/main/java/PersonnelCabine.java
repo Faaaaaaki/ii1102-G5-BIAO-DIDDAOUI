@@ -1,6 +1,7 @@
 public class PersonnelCabine extends Employe {
 
     private String qualification;
+    private Vol vol;
 
     public PersonnelCabine(int id, String n, String a, String c,
                            int numero, String date, String q) {
@@ -19,5 +20,13 @@ public class PersonnelCabine extends Employe {
 
     public String obtenirRole() {
         return "Personnel cabine";
+    }
+
+    public void affecterVol(Vol v) {
+        vol = v;
+    }
+
+    public Vol obtenirVol() {
+        return vol;
     }
 }
