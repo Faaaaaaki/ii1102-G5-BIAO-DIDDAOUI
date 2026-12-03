@@ -5,6 +5,8 @@ import java.util.List;
 
 public class Vol {
 
+    private static final List<Vol> registre = new ArrayList<>();
+
     private String numeroVol;
     private String origine;
     private String destination;
@@ -25,6 +27,39 @@ public class Vol {
         this.dateHeureDepart = dateHeureDepart;
         this.dateHeureArrivee = dateHeureArrivee;
         this.etat = EtatVol.PLANIFIE;
+        registre.add(this);
+    }
+
+    public static Vol obtenirVol(String numeroVol) {
+        for (Vol v : registre) {
+            if (v.numeroVol.equals(numeroVol)) {
+                return v;
+            }
+        }
+        return null;
+    }
+
+    public static List<Vol> planifierVol(List<Vol> planning) {
+        List<Vol> ajoutes = new ArrayList<>();
+
+        for (Vol v : planning) {
+            if (v == null) {
+                continue;
+            }
+
+            if (!registre.contains(v)) {
+                registre.add(v);
+            }
+
+            v.setEtat(EtatVol.PLANIFIE);
+            ajoutes.add(v);
+        }
+
+        return ajoutes;
+    }
+
+    public static List<Vol> getRegistre() {
+        return Collections.unmodifiableList(registre);
     }
 
     public boolean affecterVol(Pilote pilote, List<PersonnelCabine> equipeCabine) {
