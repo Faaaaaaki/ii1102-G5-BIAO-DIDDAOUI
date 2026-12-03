@@ -1,0 +1,3 @@
+public enum EtatVol {
+    PLANIFIE, CONFIRME, EN_COURS, TERMINE, RETARDE, ANNULE
+}
