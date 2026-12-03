@@ -4,6 +4,9 @@ import java.util.Collections;
 import java.util.List;
 
 public class Vol {
+
+    private static final List<Vol> registre = new ArrayList<>();
+
     private String numeroVol;
     private String origine;
     private String destination;
@@ -12,7 +15,6 @@ public class Vol {
     private EtatVol etat;
 
     private Avion avion;
-    // Équipage et passagers récup chez samy
     private Pilote pilote;
     private final List<PersonnelCabine> equipeCabine = new ArrayList<>();
     private final List<Passager> passagers = new ArrayList<>();
@@ -25,9 +27,42 @@ public class Vol {
         this.dateHeureDepart = dateHeureDepart;
         this.dateHeureArrivee = dateHeureArrivee;
         this.etat = EtatVol.PLANIFIE;
+        registre.add(this);
     }
 
-    /** affecterVol : un pilote ET une équipe cabine non vide assurent le vol. */
+
+
+
+    public static Vol obtenirVol(String numeroVol) {
+        for (Vol v : registre) {
+            if (v.numeroVol.equals(numeroVol)) {
+                return v;
+            }
+        }
+        return null;
+    }
+
+
+    public static List<Vol> planifierVol(List<Vol> planning) {
+        List<Vol> ajoutes = new ArrayList<>();
+        for (Vol v : planning) {
+            if (v == null) continue;
+            if (!registre.contains(v)) {
+                registre.add(v);
+            }
+            v.setEtat(EtatVol.PLANIFIE);
+            ajoutes.add(v);
+        }
+        return ajoutes;
+    }
+
+    /** Accès en lecture au planning */
+    public static List<Vol> getRegistre() {
+        return Collections.unmodifiableList(registre);
+    }
+
+
+
     public boolean affecterVol(Pilote pilote, List<PersonnelCabine> equipeCabine) {
         if (pilote == null || equipeCabine == null || equipeCabine.isEmpty()) {
             return false;
@@ -38,7 +73,6 @@ public class Vol {
         return true;
     }
 
-    /** ListingPassager : liste des passagers du vol. */
     public List<Passager> ListingPassager() {
         return Collections.unmodifiableList(passagers);
     }
@@ -49,7 +83,6 @@ public class Vol {
         }
     }
 
-    /** annulerVol : passe l'état à ANNULE et libère l'avion. */
     public void annulerVol() {
         this.etat = EtatVol.ANNULE;
         if (avion != null) {
@@ -58,7 +91,6 @@ public class Vol {
         }
     }
 
-    /** modifierVol : met à jour les horaires en revérifiant la dispo de l'avion. */
     public void modifierVol(LocalDateTime nouveauDepart, LocalDateTime nouvelleArrivee) {
         if (avion != null && !avion.verifierDisponibilite(nouveauDepart, nouvelleArrivee, this)) {
             throw new IllegalStateException("L'avion n'est plus disponible sur le nouveau créneau.");
