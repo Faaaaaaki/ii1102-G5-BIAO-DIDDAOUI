@@ -3,10 +3,14 @@ public class Reservation {
     private int numeroReservation;
     private String dateReservation;
     private String statut;
+    private Passager passager;
+    private Vol vol;
 
-    public Reservation(int numero, String date) {
+    public Reservation(int numero, String date, Passager p, Vol v) {
         numeroReservation = numero;
         dateReservation = date;
+        passager = p;
+        vol = v;
         statut = "En attente";
     }
 
@@ -20,6 +24,14 @@ public class Reservation {
 
     public String getStatut() {
         return statut;
+    }
+
+    public Passager getPassager() {
+        return passager;
+    }
+
+    public Vol getVol() {
+        return vol;
     }
 
     public void confirmerReservation() {
