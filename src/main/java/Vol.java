@@ -54,7 +54,9 @@ public class Vol {
     public static List<Vol> planifierVol(List<Vol> planning) {
         List<Vol> ajoutes = new ArrayList<>();
         for (Vol v : planning) {
-            if (v == null) continue;
+            if (v == null) {
+                continue;
+            }
             if (!registre.contains(v)) {
                 registre.add(v);
             }
@@ -69,44 +71,6 @@ public class Vol {
         return Collections.unmodifiableList(registre);
     }
 
-    // --- Listing des vols ---
-
-    public static List<Vol> listerTousLesVols() {
-        return new ArrayList<>(registre);
-    }
-
-    public static List<Vol> listerVolsParEtat(EtatVol etat) {
-        return registre.stream()
-                .filter(v -> v.etat == etat)
-                .collect(Collectors.toList());
-    }
-
-    public static List<Vol> listerVolsParTrajet(String origine, String destination) {
-        return registre.stream()
-                .filter(v -> v.origine.equalsIgnoreCase(origine)
-                        && v.destination.equalsIgnoreCase(destination))
-                .collect(Collectors.toList());
-    }
-
-    public static List<Vol> listerVolsParAvion(String immatriculation) {
-        return registre.stream()
-                .filter(v -> v.avion != null
-                        && v.avion.getImmatriculation().equalsIgnoreCase(immatriculation))
-                .collect(Collectors.toList());
-    }
-
-    public static void afficherListing(List<Vol> vols) {
-        if (vols == null || vols.isEmpty()) {
-            System.out.println("Aucun vol à afficher.");
-            return;
-        }
-        System.out.println(" Listing des vols (" + vols.size() + ")");
-        for (Vol v : vols) {
-            System.out.println(v);
-        }
-
-    }
-
     public boolean affecterVol(Pilote pilote, List<PersonnelCabine> equipeCabine) {
         if (pilote == null || equipeCabine == null || equipeCabine.isEmpty()) {
             return false;
@@ -114,6 +78,11 @@ public class Vol {
         this.pilote = pilote;
         this.equipeCabine.clear();
         this.equipeCabine.addAll(equipeCabine);
+
+        pilote.affecterVol(this);
+        for (PersonnelCabine personnel : equipeCabine) {
+            personnel.affecterVol(this);
+        }
         return true;
     }
 
@@ -145,6 +114,7 @@ public class Vol {
 
     public int getNombrePassagers() { return passagers.size(); }
 
+    // --- Getters ---
     public String getNumeroVol()               { return numeroVol; }
     public String getOrigine()                 { return origine; }
     public String getDestination()             { return destination; }
@@ -157,10 +127,47 @@ public class Vol {
     public void setAvion(Avion avion) { this.avion = avion; }
     public void setEtat(EtatVol etat) { this.etat = etat; }
 
+    // --- Listing des vols ---
+    public static List<Vol> listerTousLesVols() {
+        return new ArrayList<>(registre);
+    }
+
+    public static List<Vol> listerVolsParEtat(EtatVol etat) {
+        return registre.stream()
+                .filter(v -> v.etat == etat)
+                .collect(Collectors.toList());
+    }
+
+    public static List<Vol> listerVolsParTrajet(String origine, String destination) {
+        return registre.stream()
+                .filter(v -> v.origine.equalsIgnoreCase(origine)
+                        && v.destination.equalsIgnoreCase(destination))
+                .collect(Collectors.toList());
+    }
+
+    public static List<Vol> listerVolsParAvion(String immatriculation) {
+        return registre.stream()
+                .filter(v -> v.avion != null
+                        && v.avion.getImmatriculation().equalsIgnoreCase(immatriculation))
+                .collect(Collectors.toList());
+    }
+
+    public static void afficherListing(List<Vol> vols) {
+        if (vols == null || vols.isEmpty()) {
+            System.out.println("Aucun vol à afficher.");
+            return;
+        }
+        System.out.println("===== Listing des vols (" + vols.size() + ") =====");
+        for (Vol v : vols) {
+            System.out.println(v);
+        }
+        System.out.println("==================================");
+    }
+
     @Override
     public String toString() {
-        return String.format("Vol %s : %s -> %s | %s -> %s | état=%s | avion=%s",
+        return String.format("Vol %s : %s -> %s | %s -> %s | etat=%s | avion=%s",
                 numeroVol, origine, destination, dateHeureDepart, dateHeureArrivee, etat,
-                avion != null ? avion.getImmatriculation() : "non affecté");
+                avion != null ? avion.getImmatriculation() : "non affecte");
     }
 }
