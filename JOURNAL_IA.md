@@ -2,9 +2,13 @@
 
 | Date | Issue / PR | Outil | Demande faite à l'IA | Gardé | Rejeté / corrigé (pourquoi) |
 |---|---|---|---|---|---|
-| 27/11 | PR #1 et commit initial | ChatGPT | Configuration Maven et Git | Configuration du projet | Adaptation au dépôt GitHub |
-| 27/11 au 03/12 | Issues #3 à #9 / PR #14 à #19 | ChatGPT | Création des classes Java et méthodes de base | Structures et méthodes proposées | Simplification du code |
-| 03/12 | Issues #10 et #12 / PR #21 | ChatGPT | Gestion des réservations | Méthodes et associations | Correction des erreurs de compilation |
-| 03/12 | Issue #11 / PR #22 | ChatGPT | Affectation de l'équipage | Association avec les vols | Adaptation au code du binôme |
-| 03/12 | Issue #13 / PR #23 et #24 | ChatGPT | Implémentation des CRUD | Méthodes de gestion | Compilation vérifiée |
-| 03/12 | Statistiques - Faaki | Claude | Développement des statistiques | Calcul et affichage des statistiques | Vérification du fonctionnement prévue |
+| 27/11 | PR #1 | ChatGPT | Configuration Maven et Git | Configuration | Adaptation au projet |
+| 27/11 au 03/12 | PR #14 à #19 | ChatGPT | Aide pour les classes Java | Classes et méthodes | Code simplifié |
+| 03/12 | PR #21 et #22 | ChatGPT | Réservations et équipage | Méthodes | Erreurs corrigées |
+| 03/12 | PR #23 et #24 | ChatGPT | CRUD | Méthodes CRUD | Compilation vérifiée |
+| 03/12 | PR #26 | ChatGPT | Conflit dans Vol.java | Code des deux branches | Conflit corrigé |
+| 03/12 | Statistiques | Claude | Aide pour les statistiques | Calculs | À vérifier |
+| 06/12 | PR #28 | ChatGPT | Configuration JUnit | pom.xml | Maven vérifié |
+| 06/12 au 07/12 | PR #29 à #32 | ChatGPT | Aide pour les tests JUnit | Tests unitaires | Erreurs de méthodes et de texte corrigées |
+| 07/12 | PR #33 | ChatGPT | Amélioration des réservations | Nouvelles méthodes | Annulations corrigées |
+| 07/12 | Documentation | ChatGPT | Mise à jour du README et du journal | Documentation | Texte simplifié |
