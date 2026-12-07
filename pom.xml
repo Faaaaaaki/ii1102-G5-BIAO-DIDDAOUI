@@ -4,7 +4,7 @@
 
     <groupId>fr.isep</groupId>
     <artifactId>ii1102-G5-BIAO-DIDDAOUI</artifactId>
-    <version>0.1-SNAPSHOT</version>
+    <version>1.0-SNAPSHOT</version>
 
     <properties>
         <maven.compiler.source>17</maven.compiler.source>

@@ -96,6 +96,10 @@ public class Vol {
         }
     }
 
+    public void supprimerPassager(Passager p) {
+        passagers.remove(p);
+    }
+
     public void annulerVol() {
         this.etat = EtatVol.ANNULE;
         if (avion != null) {
