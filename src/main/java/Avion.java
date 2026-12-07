@@ -7,7 +7,6 @@ public class Avion {
     private String modele;
     private int capacite;
 
-    // Vols déjà affectés à cet avion : sert à détecter les chevauchements de créneaux.
     private final List<Vol> volsAffectes = new ArrayList<>();
 
     public Avion(String immatriculation, String modele, int capacite) {
@@ -15,7 +14,6 @@ public class Avion {
         this.modele = modele;
         this.capacite = capacite;
     }
-
 
     public boolean verifierDisponibilite(LocalDateTime depart, LocalDateTime arrivee, Vol volCandidat) {
         if (depart == null || arrivee == null || !depart.isBefore(arrivee)) {
@@ -63,4 +61,8 @@ public class Avion {
     public String getModele() { return modele; }
     public int getCapacite() { return capacite; }
     public List<Vol> getVolsAffectes() { return List.copyOf(volsAffectes); }
+
+    // Setters (Update)
+    public void setModele(String modele)  { this.modele = modele; }
+    public void setCapacite(int capacite) { this.capacite = capacite; }
 }

@@ -15,7 +15,7 @@ public class Aeroport {
         this.description = description;
     }
 
-    /** affecterVol : rattache un vol à cet aéroport  */
+    /** affecterVol : rattache un vol à cet aéroport */
     public void affecterVol(Vol vol, boolean auDepart) {
         if (auDepart) {
             if (!departs.contains(vol)) departs.add(vol);
@@ -24,9 +24,16 @@ public class Aeroport {
         }
     }
 
+    /** retirerVol : détache un vol de cet aéroport . */
+    public void retirerVol(Vol vol) {
+        departs.remove(vol);
+        arrivees.remove(vol);
+    }
+
     public List<Vol> getDeparts()  { return List.copyOf(departs); }
     public List<Vol> getArrivees() { return List.copyOf(arrivees); }
 
-    public String getNom()   { return nom; }
-    public String getVille() { return ville; }
+    public String getNom()         { return nom; }
+    public String getVille()       { return ville; }
+    public String getDescription() { return description; }
 }
