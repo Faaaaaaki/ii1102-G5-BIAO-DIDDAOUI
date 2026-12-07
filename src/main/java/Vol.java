@@ -2,6 +2,7 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.stream.Collectors;
 
 public class Vol {
 
@@ -30,9 +31,6 @@ public class Vol {
         registre.add(this);
     }
 
-
-
-
     public static Vol obtenirVol(String numeroVol) {
         for (Vol v : registre) {
             if (v.numeroVol.equals(numeroVol)) {
@@ -42,6 +40,16 @@ public class Vol {
         return null;
     }
 
+    /** Supprime un vol du registre. Libère l'avion au passage. */
+    public static boolean supprimerVol(String numeroVol) {
+        Vol v = obtenirVol(numeroVol);
+        if (v == null) return false;
+        if (v.avion != null) {
+            v.avion.libererVol(v);
+            v.avion = null;
+        }
+        return registre.remove(v);
+    }
 
     public static List<Vol> planifierVol(List<Vol> planning) {
         List<Vol> ajoutes = new ArrayList<>();
@@ -61,7 +69,43 @@ public class Vol {
         return Collections.unmodifiableList(registre);
     }
 
+    // --- Listing des vols ---
 
+    public static List<Vol> listerTousLesVols() {
+        return new ArrayList<>(registre);
+    }
+
+    public static List<Vol> listerVolsParEtat(EtatVol etat) {
+        return registre.stream()
+                .filter(v -> v.etat == etat)
+                .collect(Collectors.toList());
+    }
+
+    public static List<Vol> listerVolsParTrajet(String origine, String destination) {
+        return registre.stream()
+                .filter(v -> v.origine.equalsIgnoreCase(origine)
+                        && v.destination.equalsIgnoreCase(destination))
+                .collect(Collectors.toList());
+    }
+
+    public static List<Vol> listerVolsParAvion(String immatriculation) {
+        return registre.stream()
+                .filter(v -> v.avion != null
+                        && v.avion.getImmatriculation().equalsIgnoreCase(immatriculation))
+                .collect(Collectors.toList());
+    }
+
+    public static void afficherListing(List<Vol> vols) {
+        if (vols == null || vols.isEmpty()) {
+            System.out.println("Aucun vol à afficher.");
+            return;
+        }
+        System.out.println(" Listing des vols (" + vols.size() + ")");
+        for (Vol v : vols) {
+            System.out.println(v);
+        }
+
+    }
 
     public boolean affecterVol(Pilote pilote, List<PersonnelCabine> equipeCabine) {
         if (pilote == null || equipeCabine == null || equipeCabine.isEmpty()) {
